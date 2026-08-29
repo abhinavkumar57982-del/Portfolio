@@ -289,13 +289,11 @@
       margin: 0 auto;
       flex-shrink: 0;
       transition: width 0.3s ease, height 0.3s ease;
-      /* Glowing border animation */
       background: conic-gradient(from var(--angle, 0deg), 
         #6366F1, #8B5CF6, #A78BFA, #818CF8, #6366F1);
       animation: rotateBorder 4s linear infinite, floatProfile 6s ease-in-out infinite;
       box-shadow: 0 0 40px rgba(99, 102, 241, 0.25), inset 0 0 40px rgba(99, 102, 241, 0.05);
     }
-    /* Inner dark ring to create the border effect */
     .profile-ring::before {
       content: '';
       position: absolute;
@@ -305,7 +303,6 @@
       z-index: 0;
       transition: all 0.3s ease;
     }
-    /* Image sits on top */
     .profile-ring img {
       position: relative;
       z-index: 1;
@@ -316,7 +313,6 @@
       background: #0A0F1A;
       display: block;
     }
-    /* Outer glow ring pulse */
     .profile-ring::after {
       content: '';
       position: absolute;
@@ -749,7 +745,8 @@
           </div>
           <p class="hero-sub mt-5">Computer Science &amp; Engineering student at NERIST · CGPA 9.19/10. Full-stack developer, AI enthusiast, and problem solver.</p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <button id="download-resume" class="btn-primary" type="button"><i data-lucide="download" width="18"></i> Resume</button>
+            <!-- DOWNLOAD RESUME BUTTON - FIXED -->
+            <button id="resume-btn" class="btn-primary"><i data-lucide="download" width="18"></i> Resume</button>
             <a href="#projects" class="btn-secondary"><i data-lucide="layers-3" width="18"></i> Projects</a>
             <a href="#contact" class="btn-secondary"><i data-lucide="send" width="18"></i> Contact</a>
           </div>
@@ -962,7 +959,7 @@
           <!-- NIELIT -->
           <div class="cert-card flex items-start gap-4 flex-wrap" onclick="handleCertClick('nielit')">
             <span class="grid h-12 w-12 place-items-center rounded-xl bg-purple-500/10 text-purple-400 flex-shrink-0"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
-            <div class="flex-1 min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="text-base font-semibold">Data Annotation in Python</span><span class="text-xs text-slate-500">·</span><span class="text-xs text-slate-400">NIELIT</span><span class="text-xs text-slate-500">·</span><span class="text-xs text-slate-500">Coming Soon</span><span class="ml-auto text-xs px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">In Progress</span></div><p class="text-sm text-slate-400 mt-1">Training and assessment completed. Certificate release pending.</p></div>
+            <div class="flex-1 min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="text-base font-semibold">Data Annotation in Python</span><span class="text-xs text-slate-500">·</span><span class="text-xs text-slate-400">Intel</span><span class="text-xs text-slate-500">·</span><span class="text-xs text-slate-500">April 2026</span></div><p class="text-sm text-slate-400 mt-1">Training and assessment completed. Certificate release pending.</p></div>
             <span class="view-trigger text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1 whitespace-nowrap" onclick="event.stopPropagation(); handleCertClick('nielit')">Details <span>→</span></span>
           </div>
         </div>
@@ -977,7 +974,8 @@
             <div class="reveal"><p class="section-label">07 · Contact</p><h2 class="section-title">Get in <span class="gradient-text">Touch</span></h2><p class="text-muted mt-5">I'm always open to new opportunities, collaborations, or just a friendly chat. Feel free to reach out!</p>
               <div class="mt-8 space-y-4 text-sm"><p class="flex items-center gap-3"><i data-lucide="map-pin" width="18" class="text-indigo-400"></i> India</p><p class="flex items-center gap-3"><i data-lucide="mail" width="18" class="text-indigo-400"></i> abhinavkumar57982@gmail.com</p><p class="flex items-center gap-3"><i data-lucide="github" width="18" class="text-indigo-400"></i> github.com/abhinavkumar57982-del</p><p class="flex items-center gap-3"><i data-lucide="linkedin" width="18" class="text-indigo-400"></i> linkedin.com/in/abhinav-kumar-116160378</p></div>
             </div>
-            <form id="contact-form" class="reveal space-y-4" style="transition-delay:0.1s" action="https://formspree.io/f/xdkkplkr" method="POST">
+            <!-- FIXED CONTACT FORM -->
+            <form id="contact-form" class="reveal space-y-4" style="transition-delay:0.1s">
               <div><label class="mb-1 block text-sm font-medium" for="contact-name">Name</label><input id="contact-name" name="name" type="text" class="form-input" placeholder="Your name" required /></div>
               <div><label class="mb-1 block text-sm font-medium" for="contact-email-input">Email</label><input id="contact-email-input" name="email" type="email" class="form-input" placeholder="your@email.com" required /></div>
               <div><label class="mb-1 block text-sm font-medium" for="contact-message">Message</label><textarea id="contact-message" name="message" rows="4" class="form-input resize-none" placeholder="Your message..." required></textarea></div>
@@ -1220,7 +1218,6 @@ const certData = {
     desc: "Completed 18+ skill badges covering Google Cloud fundamentals, Generative AI, and application development.", 
     skills: ["Cloud Computing", "Generative AI", "Vertex AI", "Gemini API"], 
     credId: "", 
-    // img: '', 
     verify: "", 
     badges: [
       { title: "Prompt Design in Vertex AI", id: "20004086", url: "https://www.skills.google/public_profiles/546a0ab9-1332-478b-bac1-536658afda3e/badges/20004086" },
@@ -1251,7 +1248,6 @@ const certData = {
     desc: "Google-certified digital marketing fundamentals covering SEO, analytics, and online branding.", 
     skills: ["Digital Marketing", "SEO", "Online Branding"], 
     credId: "422432824", 
-    // img: getPlaceholderImage("Digital Marketing", "emerald"), 
     verify: "https://skillshop.exceedlms.com/student/award/RagGyCge6Lth9tQ2Nkm6UPdR?id=422432824" 
   },
   hackathon: { 
@@ -1274,16 +1270,16 @@ const certData = {
     img: 'weedbuster.jpg', 
     verify: "" 
   },
-  nielit: { 
+  intel: { 
     title: "Data Annotation in Python", 
-    issuer: "NIELIT", 
-    date: "Coming Soon", 
-    desc: "Training and assessment completed. Certificate release pending.", 
+    issuer: "Intel", 
+    date: "April 2026", 
+    desc: "Training and assessment completed..", 
     skills: ["Python", "Data Annotation", "ML Dataset Preparation"], 
-    credId: "Pending", 
-    img: getPlaceholderImage("Data Annotation", "purple"), 
+    credId: "", 
+    img: '', 
     verify: "", 
-    pending: true 
+    // pending: false 
   }
 };
 
@@ -1301,7 +1297,6 @@ function handleCertClick(id) {
   
   let html = "";
   
-  // ✅ ONLY show image if data.img exists and is not empty
   if (data.img && data.img.length > 0) {
     html += `<div class="cert-image-placeholder mb-4">
       <img src="${data.img}" alt="${data.title}" loading="lazy" />
@@ -1373,7 +1368,6 @@ function handleCertClick(id) {
   modal.classList.add("active");
   document.body.style.overflow = "hidden";
 }
-
 
 function openBadgeDetail(index) {
   const b = currentBadges[index];
@@ -1479,54 +1473,71 @@ document.addEventListener("DOMContentLoaded", function() {
     document.getElementById("home").scrollIntoView({ behavior: "smooth" });
   });
 
-  // ===== RESUME =====
-  document.getElementById("download-resume").addEventListener("click", function() {
-    const txt = `ABHINAV KUMAR\n📍 India · 📞 +91-6202210983 · 📧 abhinavkumar57982@gmail.com\n🔗 GitHub: https://github.com/abhinavkumar57982-del\n🔗 LinkedIn: https://www.linkedin.com/in/abhinav-kumar-116160378/\n🌐 Portfolio: https://nerist-hub.onrender.com\n\nPROFESSIONAL SUMMARY\nComputer Science and Engineering undergraduate at NERIST with a strong academic record (CGPA: 9.19/10). Passionate about Software Development, Full-Stack Web Development, Artificial Intelligence, and Problem Solving. Experienced in designing and deploying real-world applications used by students, including a campus resource platform, an AI-powered medical assistant, and a desktop automation assistant. Actively seeking internship and software engineering opportunities.\n\nEDUCATION\nNERIST — B.Tech Computer Science & Engineering (Expected 2029)\nSGPA 1: 9.00/10 | SGPA 2: 9.38/10 | CGPA: 9.19/10\n\nTECHNICAL SKILLS\nLanguages: C++, Python, JavaScript, HTML5, CSS3\nWeb: Responsive Design, DOM Manipulation, REST APIs, PWA, Local Storage, Browser APIs\nTools: GitHub, VS Code, Google Analytics, Search Console, Tesseract.js, Leaflet.js, OpenStreetMap\nCore: DSA, OOP, Database Fundamentals\nInterests: Software Development, AI, Full Stack Web, Problem Solving, Automation\n\nPROJECTS\n• NERIST Hub — Campus resource platform: interactive map, PYQ repository, faculty directory, Lost & Found, marketplace, PWA, SEO, Google Analytics. (3k+ views, 700+ users)\n• Swasth Life — Healthcare web application prototype for simplifying access to medical information and services.\n• J.A.R.V.I.S. — AI-powered desktop automation assistant with voice-based interaction, task automation, and system control.\n\nACHIEVEMENTS\n• CrisisGuard — 2nd Position at Full Stack Hackathon, Shristi – Tech Fest, NERIST\n• Weed Buster — 3rd Prize at AI/ML Competition, Shristi – Tech Fest, NERIST\n\nCERTIFICATIONS\nNPTEL - Programming in C++\n\nEXTRACURRICULAR\nActive participant in hackathons and technical competitions. Passionate about building real-world software solutions. Interested in AI, Automation, and Full-Stack Development.\n\nLANGUAGES\nEnglish, Hindi\n\nLINKS\nPortfolio: https://nerist-hub.onrender.com\nGitHub: https://github.com/abhinavkumar57982-del\nLinkedIn: https://www.linkedin.com/in/abhinav-kumar-116160378/`;
-    const blob = new Blob([txt], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = "Abhinav_Kumar_Resume.txt"; a.click();
-    URL.revokeObjectURL(url);
-  });
+  // ===== RESUME DOWNLOAD - FIXED =====
+document.getElementById("resume-btn").addEventListener("click", function() {
+  const link = document.createElement('a');
+  link.href = 'resume.png'; // Change to your new filename
+  link.download = 'Resume_Abhinav_Kumar.png'; // Change to your new filename
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+});
 
-  // ===== FORM =====
+  // ===== CONTACT FORM =====
   const form = document.getElementById("contact-form");
   const status = document.getElementById("form-status");
   const submitBtn = document.getElementById("submit-btn");
-  form.addEventListener("submit", async function(e) {
-    e.preventDefault();
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i data-lucide="loader-circle" width="18" class="animate-spin"></i> Sending...';
-    lucide.createIcons();
-    status.className = "text-sm mt-2 text-indigo-300"; 
-    status.textContent = "⏳ Sending..."; 
-    status.classList.remove("hidden");
-    try {
-      const fd = new FormData(form);
-      const res = await fetch(form.action, { 
-        method: "POST", 
-        body: fd, 
-        headers: { "Accept": "application/json" } 
-      });
-      if (res.ok) { 
-        status.className = "text-sm mt-2 text-emerald-400"; 
-        status.textContent = "✅ Message sent successfully!"; 
-        form.reset(); 
-      } else { 
-        const d = await res.json(); 
-        throw new Error(d.error || "Something went wrong"); 
+
+  if (form && status && submitBtn) {
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("contact-name").value.trim();
+      const email = document.getElementById("contact-email-input").value.trim();
+      const message = document.getElementById("contact-message").value.trim();
+
+      if (!name || !email || !message) {
+        status.className = "text-sm mt-2 text-rose-400";
+        status.textContent = "❌ Please fill in all fields.";
+        status.classList.remove("hidden");
+        return;
       }
-    } catch (err) { 
-      status.className = "text-sm mt-2 text-rose-400"; 
-      status.textContent = "❌ Failed to send. Try again or email me directly."; 
-    }
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = '<i data-lucide="send" width="18"></i> Send Message';
-    lucide.createIcons();
-    setTimeout(function() { 
-      status.classList.add("hidden"); 
-    }, 7000);
-  });
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        status.className = "text-sm mt-2 text-rose-400";
+        status.textContent = "❌ Please enter a valid email address.";
+        status.classList.remove("hidden");
+        return;
+      }
+
+      const recipient = "abhinavkumar57982@gmail.com";
+      const subject = encodeURIComponent("Portfolio Contact — " + name);
+      const body = encodeURIComponent(
+        "Hello Abhinav,\n\n" +
+        "You received a new message through your portfolio.\n\n" +
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n\n" +
+        "Message:\n" + message + "\n\n" +
+        "-------------------------\n" +
+        "Sent from your portfolio"
+      );
+
+      status.className = "text-sm mt-2 text-indigo-300";
+      status.textContent = "⏳ Opening your email client...";
+      status.classList.remove("hidden");
+
+      const mailto = "mailto:" + recipient + "?subject=" + subject + "&body=" + body;
+      window.location.href = mailto;
+
+      setTimeout(function() {
+        status.className = "text-sm mt-2 text-emerald-400";
+        status.textContent = "✅ Your email client has been opened. Please send the message.";
+        status.classList.remove("hidden");
+      }, 700);
+    });
+  }
 
   // ===== LIGHTBOX =====
   window.openLightbox = function(src, caption) {
